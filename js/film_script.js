@@ -164,10 +164,114 @@ alsoTiles.forEach(tile => {
 const photoTrack = document.getElementById('photoTrack');
 
 if (photoTrack) {
-  const cards = Array.from(photoTrack.children);
-  cards.forEach(card => {
+  const originalCards = Array.from(photoTrack.children);
+  const firstCard = originalCards[0];
+  const cardWidth = firstCard ? firstCard.offsetWidth : 320;
+  const gap = 20;
+  const step = cardWidth + gap;
+  const itemCount = originalCards.length;
+  const totalWidth = itemCount * step;
+
+  originalCards.forEach(card => {
     const clone = card.cloneNode(true);
     clone.setAttribute('aria-hidden', 'true');
     photoTrack.appendChild(clone);
   });
+
+  let position = 0;
+  let speed = 0.22;
+  const photoCarousel = document.querySelector('#photography .photo-carousel');
+  const photoPrev = photoCarousel?.querySelector('.carousel-button.prev');
+  const photoNext = photoCarousel?.querySelector('.carousel-button.next');
+
+  const update = () => {
+    position += speed;
+    if (position >= totalWidth) {
+      position -= totalWidth;
+    }
+    photoTrack.style.transform = `translateX(${-position}px)`;
+    requestAnimationFrame(update);
+  };
+
+  const scrollBy = (direction) => {
+    position = (position + direction * step + totalWidth) % totalWidth;
+    photoTrack.style.transition = 'transform .45s cubic-bezier(.16,1,.3,1)';
+    photoTrack.style.transform = `translateX(${-position}px)`;
+    window.setTimeout(() => {
+      photoTrack.style.transition = 'none';
+    }, 460);
+  };
+
+  if (photoPrev) {
+    photoPrev.addEventListener('click', () => scrollBy(-1));
+  }
+
+  if (photoNext) {
+    photoNext.addEventListener('click', () => scrollBy(1));
+  }
+
+  photoCarousel?.addEventListener('mouseenter', () => {
+    speed = 0;
+  });
+
+  photoCarousel?.addEventListener('mouseleave', () => {
+    speed = 0.22;
+  });
+
+  update();
+}
+
+const shortFilmCarousel = document.querySelector('.short-film-carousel');
+const shortFilmTrack = shortFilmCarousel?.querySelector('.photo-track');
+
+if (shortFilmCarousel && shortFilmTrack) {
+  const originalCards = Array.from(shortFilmTrack.children);
+  const cardWidth = 460;
+  const totalWidth = originalCards.length * cardWidth;
+  let position = 0;
+  let speed = 0.35;
+  const prevButton = shortFilmCarousel.querySelector('.carousel-button.prev');
+  const nextButton = shortFilmCarousel.querySelector('.carousel-button.next');
+
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    shortFilmTrack.appendChild(clone);
+  });
+
+  const updatePosition = () => {
+    position += speed;
+    if (position >= totalWidth) {
+      position -= totalWidth;
+    }
+    shortFilmTrack.style.transform = `translateX(${-position}px)`;
+    requestAnimationFrame(updatePosition);
+  };
+
+  const moveByCard = (direction) => {
+    position = (position + direction * cardWidth + totalWidth) % totalWidth;
+    shortFilmTrack.style.transition = 'transform .45s cubic-bezier(.16,1,.3,1)';
+    shortFilmTrack.style.transform = `translateX(${-position}px)`;
+    window.setTimeout(() => {
+      shortFilmTrack.style.transition = 'none';
+    }, 460);
+  };
+
+  if (prevButton) {
+    prevButton.addEventListener('click', () => moveByCard(-1));
+  }
+
+  if (nextButton) {
+    nextButton.addEventListener('click', () => moveByCard(1));
+  }
+
+  shortFilmCarousel.addEventListener('mouseenter', () => {
+    speed = 0;
+  });
+
+  shortFilmCarousel.addEventListener('mouseleave', () => {
+    speed = 0.35;
+  });
+
+  updatePosition();
 }
