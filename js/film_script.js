@@ -275,3 +275,59 @@ if (shortFilmCarousel && shortFilmTrack) {
 
   updatePosition();
 }
+
+/* =============================================
+   AD FILMS — AUTO-SCROLLING CAROUSEL
+   ============================================= */
+
+const adFilmCarousel = document.querySelector('.ad-film-carousel');
+const adFilmTrack = adFilmCarousel?.querySelector('.ad-films-track');
+
+if (adFilmCarousel && adFilmTrack) {
+  const originalCards = Array.from(adFilmTrack.children);
+  const gap = parseFloat(getComputedStyle(adFilmTrack).gap) || 20;
+  const cardWidth = originalCards[0]?.getBoundingClientRect().width || 320;
+  const step = cardWidth + gap;
+  const totalWidth = originalCards.length * step;
+  const prevButton = adFilmCarousel.querySelector('.carousel-button.prev');
+  const nextButton = adFilmCarousel.querySelector('.carousel-button.next');
+
+  originalCards.forEach(card => {
+    const clone = card.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('a, button, iframe').forEach(element => {
+      if (element.tagName !== 'IFRAME') element.setAttribute('tabindex', '-1');
+    });
+    adFilmTrack.appendChild(clone);
+  });
+
+  let position = 0;
+  let speed = 0.28;
+
+  const updateAdFilms = () => {
+    position = (position + speed) % totalWidth;
+    adFilmTrack.style.transform = `translateX(${-position}px)`;
+    requestAnimationFrame(updateAdFilms);
+  };
+
+  const moveAdFilmByCard = direction => {
+    position = (position + direction * step + totalWidth) % totalWidth;
+    adFilmTrack.style.transition = 'transform .45s cubic-bezier(.16,1,.3,1)';
+    adFilmTrack.style.transform = `translateX(${-position}px)`;
+    window.setTimeout(() => {
+      adFilmTrack.style.transition = 'none';
+    }, 460);
+  };
+
+  prevButton?.addEventListener('click', () => moveAdFilmByCard(-1));
+  nextButton?.addEventListener('click', () => moveAdFilmByCard(1));
+
+  adFilmCarousel.addEventListener('mouseenter', () => {
+    speed = 0;
+  });
+  adFilmCarousel.addEventListener('mouseleave', () => {
+    speed = 0.28;
+  });
+
+  updateAdFilms();
+}
