@@ -782,6 +782,175 @@ body {
   to { transform: translateX(calc(-50% - 10px)); }
 }
 
+
+/* About inline social link */
+.about-inline-link {
+  color: var(--red);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(232,0,61,0.4);
+  transition: color .25s, border-color .25s;
+}
+.about-inline-link:hover {
+  color: var(--white);
+  border-color: var(--white);
+}
+
+/* =============================================
+   AD FILMS
+   ============================================= */
+
+.ad-films-section {
+  padding-top: 80px;
+  padding-bottom: 90px;
+  background: var(--bg-warm);
+  position: relative;
+}
+.ad-films-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--border-red), transparent);
+}
+.ad-films-intro {
+  max-width: 1300px;
+  margin: -16px auto 28px;
+  color: rgba(255,255,255,0.48);
+  font-size: 0.76rem;
+  line-height: 1.7;
+  letter-spacing: .3px;
+}
+.ad-films-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.ad-film-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: rgba(255,255,255,0.018);
+  transition: border-color .3s ease, transform .35s var(--ease-out), box-shadow .3s ease;
+}
+.ad-film-card:hover {
+  border-color: var(--border-red);
+  transform: translateY(-4px);
+  box-shadow: 0 14px 38px rgba(232,0,61,0.10);
+}
+.ad-film-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  max-height: 560px;
+  position: relative;
+  overflow: hidden;
+  background: #090909;
+}
+.ad-film-poster img,
+.ad-film-poster iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.ad-film-poster img {
+  transition: transform .55s ease, filter .35s ease;
+  filter: saturate(.85);
+}
+.ad-film-card:hover .ad-film-poster img {
+  transform: scale(1.035);
+  filter: saturate(1);
+}
+.sparx-poster iframe {
+  position: absolute;
+  inset: 0;
+  min-height: 100%;
+  background: #080808;
+}
+.ad-film-play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(to top, rgba(0,0,0,.36), transparent 42%);
+  color: #fff;
+  pointer-events: none;
+}
+.ad-film-play i {
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  padding-left: 4px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 50%;
+  background: rgba(5,5,5,.58);
+  font-size: .95rem;
+  backdrop-filter: blur(8px);
+}
+.ad-film-info {
+  padding: 20px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.ad-film-kicker {
+  color: var(--red);
+  font-size: .56rem;
+  letter-spacing: 2px;
+  line-height: 1.5;
+}
+.ad-film-info h3 {
+  font-family: var(--font-display);
+  color: var(--white);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  line-height: 1.25;
+}
+.ad-film-info p {
+  color: rgba(255,255,255,.45);
+  font-size: .68rem;
+  line-height: 1.65;
+}
+.ad-film-link {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 5px;
+  color: rgba(255,255,255,.68);
+  text-decoration: none;
+  font-size: .62rem;
+  letter-spacing: 1.3px;
+  transition: color .25s, gap .25s;
+}
+.ad-film-link span { color: var(--red); transition: transform .25s; }
+.ad-film-link:hover { color: var(--red); gap: 13px; }
+.ad-film-link:hover span { transform: translate(2px,-2px); }
+.ad-films-drive-link {
+  max-width: 1300px;
+  margin: 28px auto 0;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 1100px) {
+  .ad-films-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .ad-films-section { padding: 50px 24px; }
+  .ad-films-intro { margin-top: -8px; }
+}
+@media (max-width: 600px) {
+  .ad-films-grid { grid-template-columns: 1fr; gap: 18px; }
+  .ad-film-poster { max-height: 620px; }
+  .nav-links a[href="#ad-films"] { display: none; }
+}
+
 /* =============================================
    YOU CAN ALSO
    ============================================= */
