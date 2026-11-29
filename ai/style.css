@@ -1101,3 +1101,27 @@ footer {
   .certs-grid { grid-template-columns: 1fr 1fr; }
   .blogs-grid { grid-template-columns: 1fr; }
 }
+
+@media (max-width: 680px) {
+  #hero { min-height: 100svh; padding-inline: 1rem; }
+  .hero-name { font-size: clamp(3rem,14vw,5rem); }
+  .nav-hamburger { min-height: 44px; min-width: 44px; }
+  .nav-links.open { max-height: 75svh; overflow-y: auto; gap: 0; }
+  .nav-links a { display: block; padding-block: .8rem; }
+  .certs-grid, .projects-grid, .pub-grid { grid-template-columns: minmax(0,1fr); }
+  .exp-right { align-items: flex-start; }
+  .gh-stats { flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+@media (max-width: 34rem) {
+  section, footer { overflow-wrap: anywhere; }
+  .timeline-item { padding-left: 1.1rem; }
+  .exp-card, .whatido-card, .project-card { padding: 1.1rem; }
+  .timeline-date { white-space: normal; }
+  .whatido-grid, .blogs-grid, .edu-grid { grid-template-columns: minmax(0,1fr); }
+  .exp-header > *, .about-inner > * { min-width: 0; max-width: 100%; }
+}
