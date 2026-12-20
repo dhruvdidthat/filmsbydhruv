@@ -27,3 +27,5 @@ Open [localhost:8000](http://localhost:8000). On Windows, `py -m http.server 800
 - **Feature and commercials.** Keep the feature poster and credits together. Each commercial has its own project tile and watch link. The six Kroslo thumbnails come from the respective commercial videos.
 - **Styling.** The film and inquiry pages share `css/film_style.css`. The display fonts and licenses are in `assets/cutting-room/type/`.
 - **Contact.** The inquiry form in `contact-dk.html` uses Formspree. Preserve its endpoint and field names when editing. The separate AI site lives in `ai/`.
+
+The reel is framed by an interactive film ribbon drawn with Canvas 2D. It settles after its entrance and redraws on scroll, resize or pointer movement while visible. Reduced-motion mode uses a static ribbon. The short-film, music-video and photography grids use apricot, lilac and sea-glass mounts respectively.
