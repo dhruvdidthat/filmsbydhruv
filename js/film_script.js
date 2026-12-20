@@ -23,3 +23,32 @@ function applyLocation() {
 
 window.addEventListener('hashchange', applyLocation);
 applyLocation();
+
+const screening = document.querySelector('.film-screening');
+const player = screening.querySelector('.screening-player');
+const source = screening.querySelector('.screening-source');
+
+if (typeof screening.showModal === 'function') {
+  for (const link of document.querySelectorAll('.film-tile[data-player]')) {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const title = link.querySelector('.film-caption').innerText.replace(/\s+/g, ' ').trim();
+      screening.querySelector('h3').textContent = title;
+      source.href = link.href;
+      source.textContent = link.hostname === 'drive.google.com' ? 'Watch on Google Drive ↗' : 'Watch on Instagram ↗';
+
+      const frame = document.createElement('iframe');
+      frame.title = title;
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.src = link.dataset.player;
+      player.replaceChildren(frame);
+      screening.showModal();
+    });
+  }
+
+  screening.addEventListener('close', () => player.replaceChildren());
+}
