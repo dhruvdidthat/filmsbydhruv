@@ -23,7 +23,7 @@ Open [localhost:8000](http://localhost:8000). On Windows, `py -m http.server 800
 ## Updating the portfolio
 
 - **Showreel.** Replace `assets/cutting-room/showreel.mp4` with a web-friendly H.264/AAC MP4 and update the original-file link in `index.html`. The player runs once from the beginning through the end.
-- **Short films, music videos and photography.** Each project gets its own tile in its respective section. Use the project's official Behance embed URL for its cover card and the corresponding gallery URL for the direct link. Behance supplies the artwork and project title. The direct link remains available if a visitor blocks embeds.
+- **Short films, music videos and photography.** Each project gets its own tile in its respective section. Use the project's official Behance embed URL for its cover card and the corresponding gallery URL for the direct link. Behance supplies the artwork and project title. Copy the full published title into the caption and iframe title so visitors can also read it outside the card. The direct link remains available if a visitor blocks embeds.
 - **Feature and commercials.** Keep the feature poster and credits together. Each commercial has its own project tile and watch link. The six Kroslo thumbnails come from the respective commercial videos.
 - **Styling.** The film and inquiry pages share `css/film_style.css`. The display fonts and licenses are in `assets/cutting-room/type/`.
 - **Contact.** The inquiry form in `contact-dk.html` uses Formspree. Preserve its endpoint and field names when editing. The separate AI site lives in `ai/`.
