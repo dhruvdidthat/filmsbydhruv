@@ -3,39 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contact Dhruv | Films by Dhruv</title>
-  <meta name="description" content="Send Dhruv Kumar a film, photography or creative collaboration brief.">
+  <meta name="theme-color" content="#141411">
+  <meta name="description" content="Contact Dhruv Kumar for cinematography, direction, editing, color grading, photography and creative collaborations.">
+  <title>Send a film brief — Dhruv Kumar | Films by Dhruv</title>
   <link rel="icon" href="assets/dk%20logo/logo%20red.png">
+  <link rel="preload" href="assets/cutting-room/type/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/film_style.css">
 </head>
-<body>
+<body class="contact-page" id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap">
-  <a class="wordmark" href="index.html"><img src="assets/dk%20logo/logo%20red.png" alt="">Films by Dhruv</a>
-  <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a class="contact" href="contact-dk.html">Contact</a></nav>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="Films by Dhruv, home">
+      <img src="assets/dk%20logo/logo%20white.png" alt="" width="37" height="37">
+      <span>FILMS BY DHRUV</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#work">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="contact-dk.html" class="contact-link" aria-current="page">Contact</a>
+    </nav>
+  </div>
 </header>
-<main id="main" class="wrap">
-<section class="inquiry"><div><p class="label">Contact</p><h1>Let’s <em>talk.</em></h1><p>For direction, cinematography, photography, editing and color grading.</p>
-<a href="mailto:pvt.dhruvkumar@gmail.com">pvt.dhruvkumar@gmail.com</a><nav class="index" aria-label="Social profiles"><a href="https://www.instagram.com/notdhruv.exe/">Instagram</a><a href="https://www.youtube.com/@snookydru2589">YouTube</a><a href="https://x.com/SnookyDru">X</a><a href="https://www.behance.net/SnookyDru">Behance</a></nav></div>
-<form id="brief" action="https://formspree.io/f/xwvrpajd" method="post">
-<h2>Send a film brief</h2>
-<div class="fields"><label>Name<input name="name" autocomplete="name" required></label>
-<label>Email<input type="email" name="email" autocomplete="email" required></label></div>
-<label>Project type<select name="subject" required><option value="">Choose a project type</option>
-<option>Film Direction</option>
-<option>Cinematography</option>
-<option>Video Editing</option>
-<option>Photography</option>
-<option>Creative Collaboration</option>
-<option>Other</option>
-</select></label>
-<label>Message<textarea name="message" rows="6" maxlength="1000" placeholder="Tell me about the concept, timeline and budget." required></textarea></label>
-<input type="hidden" name="_subject" value="New film inquiry from portfolio">
-<input name="_gotcha" tabindex="-1" autocomplete="off" hidden>
-<button class="primary" type="submit">Send message</button>
-<p role="status" id="status"></p>
-</form></section></main>
+<main id="main" class="brief-main">
+  <div class="wrap brief-layout">
+    <section class="brief-intro">
+      <p class="eyebrow inverse"><span class="line"></span> Contact <span class="slash">/</span> Dhruv Kumar</p>
+      <h1>Send a<br><em>film brief.</em></h1>
+      <p>For direction, cinematography, photography, editing and color grading.</p>
+      <a class="mail-link" href="mailto:pvt.dhruvkumar@gmail.com">pvt.dhruvkumar@gmail.com</a>
+      <nav class="contact-socials" aria-label="Social profiles">
+        <a href="https://www.instagram.com/notdhruv.exe/">Instagram</a>
+        <a href="https://www.youtube.com/@snookydru2589">YouTube</a>
+        <a href="https://x.com/SnookyDru">X</a>
+        <a href="https://www.behance.net/SnookyDru">Behance</a>
+      </nav>
+      <figure class="brief-still"><img src="assets/cutting-room/night-exterior-mid.webp" width="820" height="461" alt="A night exterior from Dhruv’s showreel" loading="lazy"><figcaption>Showreel still <span>00:43</span></figcaption></figure>
+    </section>
+    <form class="brief-form" id="brief" action="https://formspree.io/f/xwvrpajd" method="post">
+      <h2>Project details</h2>
+      <div class="fields">
+        <label>Name<input name="name" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <label>Project type
+        <select name="subject" required>
+          <option value="">Choose a project type</option>
+          <option>Film Direction</option>
+          <option>Cinematography</option>
+          <option>Video Editing</option>
+          <option>Photography</option>
+          <option>Creative Collaboration</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" rows="6" maxlength="1000" placeholder="Tell me about the concept, timeline and budget." required></textarea></label>
+      <input type="hidden" name="_subject" value="New film inquiry from portfolio">
+      <input name="_gotcha" tabindex="-1" autocomplete="off" hidden>
+      <button type="submit" class="dark-button">Send message</button>
+      <p role="status" id="status"></p>
+    </form>
+  </div>
+</main>
 <script src="js/contact_script.js" defer></script>
-<footer class="wrap"><a href="index.html">Films by Dhruv</a><a href="ai/">AI portfolio</a><a href="#main">Back to top</a></footer>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="index.html"><img src="assets/dk%20logo/logo%20white.png" alt="" width="34" height="34"><span>FILMS BY DHRUV</span></a>
+    <nav aria-label="Other portfolios"><a href="https://www.behance.net/SnookyDru">Behance</a><a href="ai/">AI portfolio</a></nav>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
 </body>
 </html>

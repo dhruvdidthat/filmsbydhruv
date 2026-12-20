@@ -3,100 +3,289 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dhruv Kumar • Cinematographer and filmmaker | Films by Dhruv</title>
-  <meta name="description" content="Films, commercial work and photography by Dhruv Kumar, cinematographer and co-founder of Do Pehloo.">
+  <meta name="theme-color" content="#141411">
+  <meta name="description" content="The film portfolio of Dhruv Kumar. Watch the showreel, browse films and photography, and get in touch about a production.">
+  <title>Dhruv Kumar — Cinematographer | Films by Dhruv</title>
   <link rel="icon" href="assets/dk%20logo/logo%20red.png">
+  <link rel="preload" href="assets/cutting-room/type/barlow-condensed.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/film_style.css">
 </head>
-<body>
+<body class="home" id="top">
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast wrap">
-  <a class="wordmark" href="index.html"><img src="assets/dk%20logo/logo%20red.png" alt="">Films by Dhruv</a>
-  <nav aria-label="Main navigation"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a class="contact" href="contact-dk.html">Contact</a></nav>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="brand" href="index.html" aria-label="Films by Dhruv, home">
+      <img src="assets/dk%20logo/logo%20white.png" alt="" width="37" height="37">
+      <span>FILMS BY DHRUV</span>
+    </a>
+    <nav aria-label="Main navigation">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="contact-dk.html" class="contact-link">Contact</a>
+    </nav>
+  </div>
 </header>
-<main id="main" class="wrap">
-<section class="intro">
-  <div><p class="label">Cinematographer &amp; filmmaker</p><h1>Dhruv <em>Kumar.</em></h1></div>
-  <p class="intro-copy">Direction, camera and the cut.<br>Co-founder of <a href="https://www.instagram.com/dopehloo/">Do Pehloo</a>.</p>
-</section>
-<a class="reel" href="assets/high%20720p%20showreel.mp4" id="play">
-  <img src="assets/film/showreel-wide.webp" srcset="assets/film/showreel-small.webp 640w, assets/film/showreel-wide.webp 1280w" sizes="(max-width: 760px) 100vw, (max-width: 1440px) 94vw, 1350px" width="1280" height="720" alt="A figure walks through a sunlit archway" fetchpriority="high">
-  <span class="play"><span aria-hidden="true">▶</span> Play showreel</span>
-  <span class="duration" aria-label="1 minute 20 seconds">01:20</span>
-</a>
-<dialog id="screening" aria-labelledby="reel-title"><div class="player-head"><h2 id="reel-title">Showreel</h2><form method="dialog"><button autofocus>Close</button></form></div>
-  <video controls playsinline preload="none" aria-label="Dhruv Kumar’s showreel"></video>
-  <a href="assets/high%20720p%20showreel.mp4">Open video directly</a>
-</dialog>
-<section id="work">
-  <h2>Selected work</h2>
-  <nav class="index" aria-label="Work categories"><a href="#feature-films">Feature film</a><a href="#ad-films">Commercials</a><a href="#short-films">Short films</a><a href="#music-videos">Music videos</a><a href="#photography">Photography</a></nav>
-  <article id="feature-films" class="feature">
-    <a href="assets/JIFF%20poster.png" aria-label="View full Jolly is for Folly poster"><img src="assets/film/jolly.webp" loading="lazy" alt="Jolly is for Folly film poster"></a>
-    <div><p class="label">Feature film · In post-production</p><h3>Jolly is <em>for Folly</em></h3>
-      <p>A feature about the friendship between three friends. I worked under cinematographer Praveen Rupa (FTII) as his assistant.</p>
-      <dl><dt>Director</dt><dd>Anirudh Naik</dd><dt>Cinematographer</dt><dd>Praveen Rupa</dd><dt>My role</dt><dd>Assistant to Cinematographer</dd></dl>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="gate">
+      <img class="gate-image" id="gate-image" src="assets/cutting-room/close-up-wide.webp"
+        srcset="assets/cutting-room/close-up-mid.webp 820w, assets/cutting-room/close-up-wide.webp 1600w" sizes="100vw"
+        width="1600" height="900" fetchpriority="high" alt="A face in profile, one eye catching the light.">
+      <div class="gate-shade" aria-hidden="true"></div>
+      <div class="gate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap gate-layout">
+        <div class="gate-top">
+          <p class="eyebrow inverse"><span class="line"></span> Dhruv Kumar <span class="slash">/</span> Cinematographer</p>
+          <p class="timecode"><span>TC</span> <output id="timecode">00:00:50:12</output></p>
+        </div>
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Films <em>by</em></span><span>Dhruv<span class="period">.</span></span></h1>
+          <p>Direction, cinematography &amp; editing.</p>
+          <nav class="hero-collections" aria-label="Main collections">
+            <a href="#short-films">Short films</a><a href="#music-videos">Music videos</a><a href="#photography">Photography</a>
+          </nav>
+          <a class="play-link" href="assets/cutting-room/showreel.mp4" id="play-reel">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">Play showreel</span>
+            <span class="runtime" aria-label="Duration 1 minute 20 seconds">01:20</span>
+          </a>
+        </div>
+        <span class="gate-signature">Noida, India</span>
+      </div>
     </div>
-  </article>
-</section>
-<section id="ad-films"><h2>Commercials</h2><p>Ad films and branded reels made with the Do Pehloo team.</p>
-<div class="catalog">
-  <a href="https://www.instagram.com/p/DWhoziok5bH/"><span class="label">Sparx</span><strong>Footwear brand film</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/1phapbSbIGZm_0PzoXnfnPf4FpT6olEf_/view?usp=sharing"><span class="label">Kroslo</span><strong>SFR</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/17mj5g3W62Q9YLjbPrGQHtC3cB_ygPdhs/view?usp=sharing"><span class="label">Kroslo</span><strong>Kitchen essentials</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/15s6TzLo8Ic6kcCZXbpmTDZdryKeJ6OIG/view?usp=sharing"><span class="label">Kroslo</span><strong>Stay cool handles</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/1Fl1iREeuEzICoeuNEa5iY-HUQJ9PZ3zc/view?usp=sharing"><span class="label">Kroslo</span><strong>Seasoning</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/1n8JCSDpGyn9_GJBH2_yLonJaUf_eW3f5/view?usp=sharing"><span class="label">Kroslo</span><strong>Zenith</strong><span class="watch">Watch reel</span></a>
-  <a href="https://drive.google.com/file/d/1F-E3ByLVelYddr_90KgplliC42ZZ2gg4/view?usp=sharing"><span class="label">Kroslo</span><strong>Cast iron</strong><span class="watch">Watch reel</span></a>
-</div><p><a href="https://drive.google.com/drive/folders/1xIs6x2P3tapf7dKkURVgYXs0QEb_jZS-">Full Kroslo collection</a></p></section>
-<section id="short-films"><h2>Short films</h2>
-<div class="gallery">
-  <figure><iframe loading="lazy" title="Short film 1 on Behance" src="https://www.behance.net/embed/project/244383951?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/244383951">Open short film 1 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Short film 2 on Behance" src="https://www.behance.net/embed/project/254015263?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/254015263">Open short film 2 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Short film 3 on Behance" src="https://www.behance.net/embed/project/214509661?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/214509661">Open short film 3 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Short film 4 on Behance" src="https://www.behance.net/embed/project/214513605?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/214513605">Open short film 4 on Behance</a></figcaption></figure>
-</div></section>
-<section id="music-videos"><h2>Music videos</h2>
-<div class="gallery">
-  <figure><iframe loading="lazy" title="Music video 1 on Behance" src="https://www.behance.net/embed/project/214515371?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/214515371">Open music video 1 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Music video 2 on Behance" src="https://www.behance.net/embed/project/245327521?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/245327521">Open music video 2 on Behance</a></figcaption></figure>
-</div></section>
-<section id="photography"><h2>Photography</h2>
-<div class="gallery">
-  <figure><iframe loading="lazy" title="Photo series 1 on Behance" src="https://www.behance.net/embed/project/246696233?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/246696233">Open photo series 1 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 2 on Behance" src="https://www.behance.net/embed/project/246690685?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/246690685">Open photo series 2 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 3 on Behance" src="https://www.behance.net/embed/project/246685673?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/246685673">Open photo series 3 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 4 on Behance" src="https://www.behance.net/embed/project/212360867?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/212360867">Open photo series 4 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 5 on Behance" src="https://www.behance.net/embed/project/214532035?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/214532035">Open photo series 5 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 6 on Behance" src="https://www.behance.net/embed/project/244449703?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/244449703">Open photo series 6 on Behance</a></figcaption></figure>
-  <figure><iframe loading="lazy" title="Photo series 7 on Behance" src="https://www.behance.net/embed/project/214544331?ilo0=1" allowfullscreen></iframe>
-    <figcaption><a href="https://www.behance.net/gallery/214544331">Open photo series 7 on Behance</a></figcaption></figure>
-</div></section>
-<section id="about" class="bio"><div><p class="label">About Dhruv</p><h2>Behind the camera.</h2>
-<p>I’m a freelance cinematographer, director, editor, screenwriter and photographer. At <a href="https://www.instagram.com/dopehloo/">Do Pehloo</a>, the filmmaking collective I co-founded, I work with the team from script to color grade.</p>
-<h3>Collaborations</h3><p>Myntra · Find My Kids · Kroslo · TFPS</p>
-<h3>Awards</h3><p>First place in ad filmmaking for Myntra at IIT Delhi, and first place in short filmmaking at Vespera, GGSIPU Delhi.</p></div>
-<img src="assets/film/portrait.webp" loading="lazy" alt="Dhruv Kumar"></section>
-<section id="gear-software"><h2>Gear &amp; software</h2><div class="columns">
-<div><h3>On set</h3><ul><li>DSLR / Mirrorless Camera Setups (preferably Sony)</li><li>Prime and Zoom Lens Kits</li><li>Continuous and LED Lighting Kits</li><li>On-Set Audio and Mic Setups</li><li>Gimbal / Tripod / Stabilizer Rigs</li></ul></div>
-<div><h3>In post</h3><ul><li>Adobe Premiere Pro</li><li>DaVinci Resolve (Color Grading)</li><li>Adobe After Effects</li><li>Adobe Photoshop / Lightroom</li><li>Audio Cleanup and Sound Design Tools</li></ul></div>
-</div></section>
-<section id="also-section"><p class="label">Get in touch</p><h2>Have a film in mind?</h2><a class="primary" href="contact-dk.html">Send a project brief</a>
-<nav class="index" aria-label="More work and profiles"><a href="https://www.instagram.com/notdhruv.exe/">Instagram</a><a href="https://www.youtube.com/@snookydru2589">YouTube</a><a href="https://x.com/SnookyDru">X</a><a href="https://www.upwork.com/freelancers/~0171c80424060203ed?mp_source=share">Upwork</a><a href="https://www.fiverr.com/snookydru/buying?source=avatar_menu_profile">Fiverr</a><a href="https://www.behance.net/SnookyDru">Behance</a><a href="https://www.overleaf.com/project/69e482b647477e1514c73fb5">Overleaf</a></nav></section>
+    <div class="edit-strip">
+      <div class="wrap strip-inner">
+        <div class="strip-label"><h2>Reel selects</h2><p>Choose a frame</p></div>
+        <div class="frames" role="group" aria-label="Showreel frames">
+          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=50.5" data-shot="close-up" data-time="50.5" data-alt="A face in profile, one eye catching the light." aria-label="Close-up, 00:50.5">
+            <span class="frame-window"><img src="assets/cutting-room/close-up-thumb.webp" width="240" height="135" alt=""></span>
+            <span class="frame-note"><b>Close-up</b><span>00:50.5</span></span>
+          </a>
+          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=15" data-shot="underpass" data-time="15" data-alt="Four silhouettes meet beneath a lit concrete walkway." aria-label="Silhouettes, 00:15">
+            <span class="frame-window"><img src="assets/cutting-room/underpass-thumb.webp" width="240" height="135" alt=""></span>
+            <span class="frame-note"><b>Silhouettes</b><span>00:15</span></span>
+          </a>
+          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=31" data-shot="blue-room" data-time="31" data-alt="A man reading a sheet of paper against a turquoise wall." aria-label="Colour study, 00:31">
+            <span class="frame-window"><img src="assets/cutting-room/blue-room-thumb.webp" width="240" height="135" alt=""></span>
+            <span class="frame-note"><b>Colour study</b><span>00:31</span></span>
+          </a>
+          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=43" data-shot="night-exterior" data-time="43" data-alt="Two figures stand between floodlights on a field at night." aria-label="Night exterior, 00:43">
+            <span class="frame-window"><img src="assets/cutting-room/night-exterior-thumb.webp" width="240" height="135" alt=""></span>
+            <span class="frame-note"><b>Night exterior</b><span>00:43</span></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="work" class="work-paper">
+    <div class="wrap">
+      <div class="section-heading work-heading">
+        <h2>Selected <em>work.</em></h2>
+        <nav class="formats" aria-label="More work">
+          <a href="#feature-films">Feature film</a><a href="#ad-films">Commercials</a>
+        </nav>
+      </div>
+      <div class="collections">
+        <section id="short-films" class="collection film-programme" aria-labelledby="short-films-title">
+          <a class="collection-cover" href="#short-films-projects" aria-label="Browse short films">
+            <div class="cover-art">
+              <img loading="lazy" decoding="async" src="assets/cutting-room/collections/kashmakash.webp" width="900" height="506" alt="A lone figure stands below a spiral staircase in Kashmakash.">
+            </div>
+            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
+          </a>
+          <header class="collection-heading">
+            <p class="collection-count">04 films</p>
+            <h3 id="short-films-title">Short <em>films.</em></h3>
+            <p class="collection-note">Kashmakash, Gemini and Sutta.</p>
+          </header>
+          <ul id="short-films-projects" class="project-list">
+            <li><a class="project-link" href="https://www.behance.net/gallery/244383951" data-embed="https://www.behance.net/embed/project/244383951?ilo0=1"><span>Short film 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/254015263" data-embed="https://www.behance.net/embed/project/254015263?ilo0=1"><span>Short film 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/214509661" data-embed="https://www.behance.net/embed/project/214509661?ilo0=1"><span>Short film 03</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/214513605" data-embed="https://www.behance.net/embed/project/214513605?ilo0=1"><span>Short film 04</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+        <section id="music-videos" class="collection music-programme" aria-labelledby="music-videos-title">
+          <a class="collection-cover" href="#music-videos-projects" aria-label="Browse music videos">
+            <div class="cover-art">
+              <img loading="lazy" decoding="async" src="assets/cutting-room/collections/akatsuki.webp" width="900" height="390" alt="The red AKATSUKI title over a black-and-white performance shot.">
+            </div>
+            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
+          </a>
+          <header class="collection-heading">
+            <p class="collection-count">02 videos</p>
+            <h3 id="music-videos-title">Music <em>videos.</em></h3>
+            <p class="collection-note">Featuring AKATSUKI.</p>
+          </header>
+          <ul id="music-videos-projects" class="project-list">
+            <li><a class="project-link" href="https://www.behance.net/gallery/214515371" data-embed="https://www.behance.net/embed/project/214515371?ilo0=1"><span>Music video 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/245327521" data-embed="https://www.behance.net/embed/project/245327521?ilo0=1"><span>Music video 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+        <section id="photography" class="collection photo-programme" aria-labelledby="photography-title">
+          <a class="collection-cover" href="#photography-projects" aria-label="Browse photography">
+            <div class="cover-art">
+              <span class="print-pair">
+                <img src="assets/cutting-room/collections/landscape-left.webp" width="388" height="259" loading="lazy" decoding="async" alt="">
+                <img src="assets/cutting-room/collections/landscape-right.webp" width="380" height="259" loading="lazy" decoding="async" alt="">
+              </span>
+            </div>
+            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
+          </a>
+          <header class="collection-heading">
+            <p class="collection-count">07 series</p>
+            <h3 id="photography-title"><em>Photography.</em></h3>
+            <p class="collection-note">Kolkata Diaries, Postcards from 70s and Dystopian Melancholy.</p>
+          </header>
+          <ul id="photography-projects" class="project-list">
+            <li><a class="project-link" href="https://www.behance.net/gallery/246696233" data-embed="https://www.behance.net/embed/project/246696233?ilo0=1"><span>Photo series 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/246690685" data-embed="https://www.behance.net/embed/project/246690685?ilo0=1"><span>Photo series 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/246685673" data-embed="https://www.behance.net/embed/project/246685673?ilo0=1"><span>Photo series 03</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/212360867" data-embed="https://www.behance.net/embed/project/212360867?ilo0=1"><span>Photo series 04</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/214532035" data-embed="https://www.behance.net/embed/project/214532035?ilo0=1"><span>Photo series 05</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/244449703" data-embed="https://www.behance.net/embed/project/244449703?ilo0=1"><span>Photo series 06</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+            <li><a class="project-link" href="https://www.behance.net/gallery/214544331" data-embed="https://www.behance.net/embed/project/214544331?ilo0=1"><span>Photo series 07</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
+          </ul>
+        </section>
+      </div>
+      <a class="portfolio-source" href="https://www.behance.net/SnookyDru">View full Behance portfolio <span aria-hidden="true">↗</span></a>
+      <article class="feature" id="feature-films" aria-labelledby="feature-title">
+        <a class="poster-bed" href="assets/JIFF%20poster.png" aria-label="Open the full-size Jolly is for Folly poster">
+          <span class="poster-print"><img loading="lazy" decoding="async" src="assets/film/jolly.webp" width="720" height="725" alt="Illustrated Jolly is for Folly poster"></span>
+          <span class="poster-caption">View original poster</span>
+        </a>
+        <div class="feature-info">
+          <p class="eyebrow"><span class="line"></span> Feature film · In post-production</p>
+          <h3 id="feature-title">Jolly is<br><em>for Folly.</em></h3>
+          <p>A feature about the friendship between three friends. I worked under cinematographer Praveen Rupa (FTII) as his assistant.</p>
+          <dl class="credits">
+            <div><dt>Director</dt><dd>Anirudh Naik</dd></div>
+            <div><dt>Cinematographer</dt><dd>Praveen Rupa</dd></div>
+            <div><dt>My role</dt><dd>Assistant to Cinematographer</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <section id="ad-films" class="commercials" aria-labelledby="ad-title">
+        <div class="section-heading">
+          <div><h2 id="ad-title">Commercial <em>cuts.</em></h2><p>Ad films and branded reels made with the <a href="https://www.instagram.com/dopehloo/">Do Pehloo</a> team.</p></div>
+          <a class="text-link" href="https://drive.google.com/drive/folders/1xIs6x2P3tapf7dKkURVgYXs0QEb_jZS-">Full Kroslo collection</a>
+        </div>
+        <div class="ad-grid">
+          <a class="ad-card sparx-card" href="https://www.instagram.com/p/DWhoziok5bH/">
+            <span class="ad-image"><span class="sparx-art" aria-hidden="true"><i></i><b>SPARX</b></span><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Sparx <span class="slash">/</span> Brand film</span><strong>Footwear brand film</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/1phapbSbIGZm_0PzoXnfnPf4FpT6olEf_/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/sfr.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>SFR</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/17mj5g3W62Q9YLjbPrGQHtC3cB_ygPdhs/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/kitchen-essentials.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>Kitchen essentials</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/15s6TzLo8Ic6kcCZXbpmTDZdryKeJ6OIG/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/stay-cool-handles.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>Stay cool handles</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/1Fl1iREeuEzICoeuNEa5iY-HUQJ9PZ3zc/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/seasoning.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>Seasoning</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/1n8JCSDpGyn9_GJBH2_yLonJaUf_eW3f5/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/zenith.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>Zenith</strong></span>
+          </a>
+          <a class="ad-card" href="https://drive.google.com/file/d/1F-E3ByLVelYddr_90KgplliC42ZZ2gg4/view?usp=sharing">
+            <span class="ad-image"><img src="assets/cutting-room/cast-iron.webp" loading="lazy" decoding="async" width="600" height="1067" alt=""><span class="ad-play" aria-hidden="true"></span></span>
+            <span class="ad-caption"><span class="eyebrow">Kroslo <span class="slash">/</span> Ad reel</span><strong>Cast iron</strong></span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="wrap about-layout">
+      <figure class="portrait">
+        <img src="assets/film/portrait.webp" width="480" height="720" loading="lazy" decoding="async" alt="Dhruv Kumar seated outdoors at night">
+        <figcaption>Dhruv Kumar <span>Filmmaker</span></figcaption>
+      </figure>
+      <div class="about-copy">
+        <p class="eyebrow"><span class="line"></span> About the filmmaker</p>
+        <h2 id="about-title">Behind<br><em>the camera.</em></h2>
+        <p>I’m Dhruv, a freelance cinematographer, director, editor, screenwriter and photographer. At <a href="https://www.instagram.com/dopehloo/">Do Pehloo</a>, the filmmaking collective I co-founded, I work with the team from script to color grade.</p>
+        <h3>Collaborations</h3>
+        <p>Myntra · Find My Kids · Kroslo · TFPS</p>
+        <h3>Awards</h3>
+        <ul class="awards"><li><strong>IIT Delhi</strong>First place in ad filmmaking for Myntra.</li><li><strong>Vespera, GGSIPU Delhi</strong>First place in short filmmaking.</li></ul>
+      </div>
+    </div>
+  </section>
+  <section id="gear-software" class="toolkit">
+    <div class="wrap toolkit-layout">
+      <h2>Gear &amp;<br><em>software.</em></h2>
+      <div class="tool-list"><h3>On set</h3>
+        <ul>
+          <li>DSLR / Mirrorless Camera Setups (preferably Sony)</li>
+          <li>Prime and Zoom Lens Kits</li>
+          <li>Continuous and LED Lighting Kits</li>
+          <li>On-Set Audio and Mic Setups</li>
+          <li>Gimbal / Tripod / Stabilizer Rigs</li>
+        </ul>
+      </div>
+      <div class="tool-list"><h3>In post</h3>
+        <ul>
+          <li>Adobe Premiere Pro</li>
+          <li>DaVinci Resolve (Color Grading)</li>
+          <li>Adobe After Effects</li>
+          <li>Adobe Photoshop / Lightroom</li>
+          <li>Audio Cleanup and Sound Design Tools</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="call-sheet" id="also-section">
+    <div class="wrap call-layout">
+      <div><p class="eyebrow"><span class="line"></span> Contact</p><h2>Let’s <em>shoot.</em></h2>
+        <a class="dark-button" href="contact-dk.html">Send a project brief</a>
+        <a class="call-email" href="mailto:pvt.dhruvkumar@gmail.com">pvt.dhruvkumar@gmail.com</a>
+      </div>
+      <div class="elsewhere">
+        <h3>Elsewhere</h3><nav aria-label="More work and profiles">
+          <a href="https://www.instagram.com/notdhruv.exe/">Instagram</a>
+          <a href="https://www.youtube.com/@snookydru2589">YouTube</a>
+          <a href="https://x.com/SnookyDru">X</a>
+          <a href="https://www.behance.net/SnookyDru">Behance</a>
+          <a href="https://www.upwork.com/freelancers/~0171c80424060203ed?mp_source=share">Upwork</a>
+          <a href="https://www.fiverr.com/snookydru/buying?source=avatar_menu_profile">Fiverr</a>
+          <a href="https://www.overleaf.com/project/69e482b647477e1514c73fb5">Film résumé (Overleaf)</a>
+        </nav>
+      </div>
+    </div>
+  </section>
 </main>
+
+<dialog class="screening" id="screening" aria-labelledby="screen-title">
+  <div class="screen-head"><h2 id="screen-title">Showreel</h2><form method="dialog"><button autofocus>Close</button></form></div>
+  <div class="screen-body"><video controls playsinline preload="none" aria-label="Dhruv Kumar’s showreel"></video></div>
+  <div class="screen-foot">
+    <a class="screen-source" href="assets/high%20720p%20showreel.mp4">Open original video</a>
+    <div class="screen-sequence" role="group" aria-label="Browse this collection" hidden>
+      <button type="button" class="project-prev" aria-label="Previous project">←</button>
+      <output class="project-position" aria-live="polite"></output>
+      <button type="button" class="project-next" aria-label="Next project">→</button>
+    </div>
+  </div>
+</dialog>
 <script src="js/film_script.js" defer></script>
-<footer class="wrap"><a href="index.html">Films by Dhruv</a><a href="ai/">AI portfolio</a><a href="#main">Back to top</a></footer>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <a class="brand" href="index.html"><img src="assets/dk%20logo/logo%20white.png" alt="" width="34" height="34"><span>FILMS BY DHRUV</span></a>
+    <nav aria-label="Other portfolios"><a href="https://www.behance.net/SnookyDru">Behance</a><a href="ai/">AI portfolio</a></nav>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
 </body>
 </html>
