@@ -61,6 +61,12 @@ if (typeof dialog.showModal === 'function') {
   const sourceLink = dialog.querySelector('.screen-source');
   const originalVideo = sourceLink.href;
   const title = dialog.querySelector('#screen-title');
+  const sequence = dialog.querySelector('.screen-sequence');
+  const position = sequence.querySelector('.project-position');
+  const previous = sequence.querySelector('.project-prev');
+  const next = sequence.querySelector('.project-next');
+  let projects = [];
+  let currentIndex = 0;
   let opener = null;
 
   function openFrom(link, heading, url, label) {
@@ -68,7 +74,7 @@ if (typeof dialog.showModal === 'function') {
     title.textContent = heading;
     sourceLink.href = url;
     sourceLink.textContent = label;
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
   }
 
   reelLink.setAttribute('aria-haspopup', 'dialog');
@@ -83,22 +89,51 @@ if (typeof dialog.showModal === 'function') {
     });
   });
 
-  for (const link of document.querySelectorAll('[data-embed]')) {
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', event => {
-      if (!ordinaryClick(event)) return;
-      event.preventDefault();
-      const frame = document.createElement('iframe');
-      frame.title = link.textContent.trim() + ' on Behance';
-      frame.allowFullscreen = true;
-      frame.referrerPolicy = 'strict-origin-when-cross-origin';
-      frame.src = link.dataset.embed;
-      body.replaceChildren(frame);
-      openFrom(link, link.textContent.trim(), link.href, 'Open this project on Behance');
-    });
+  function displayProject() {
+    const project = projects[currentIndex];
+    const heading = project.querySelector('span').textContent.trim();
+    const frame = document.createElement('iframe');
+    frame.title = heading + ' on Behance';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = project.dataset.embed;
+    body.replaceChildren(frame);
+    sequence.hidden = false;
+    position.textContent = (currentIndex + 1) + ' / ' + projects.length;
+    openFrom(opener, heading, project.href, 'Open this project on Behance');
   }
 
+  for (const collection of document.querySelectorAll('.collection')) {
+    const entries = Array.from(collection.querySelectorAll('.project-link'));
+    for (const link of [collection.querySelector('.collection-cover'), ...entries]) {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (!ordinaryClick(event)) return;
+        event.preventDefault();
+        opener = link;
+        projects = entries;
+        currentIndex = Math.max(0, entries.indexOf(link));
+        displayProject();
+      });
+    }
+  }
+
+  function moveProject(step) {
+    currentIndex = (currentIndex + step + projects.length) % projects.length;
+    displayProject();
+  }
+  previous.addEventListener('click', () => moveProject(-1));
+  next.addEventListener('click', () => moveProject(1));
+  dialog.addEventListener('keydown', event => {
+    if (!projects.length || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      moveProject(event.key === 'ArrowRight' ? 1 : -1);
+    }
+  });
   dialog.addEventListener('close', () => {
+    sequence.hidden = true;
+    projects = [];
     if (player.hasAttribute('src')) {
       player.pause();
       player.removeAttribute('src');
@@ -115,18 +150,6 @@ if (typeof dialog.showModal === 'function') {
     }
   });
 }
-
-function revealDrawer(hash) {
-  const target = document.getElementById(hash.slice(1));
-  if (target instanceof HTMLDetailsElement) target.open = true;
-}
-
-document.querySelector('.formats').addEventListener('click', event => {
-  const link = event.target.closest('a');
-  if (link && ordinaryClick(event)) revealDrawer(link.hash);
-});
-window.addEventListener('hashchange', () => revealDrawer(location.hash));
-revealDrawer(location.hash);
 
 // Let the poster behave like a loose print under a mouse. Touch needs no extra gesture.
 const poster = document.querySelector('.poster-bed');
