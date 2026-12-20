@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#141411">
+  <meta name="theme-color" content="#1a1124">
   <meta name="description" content="The film portfolio of Dhruv Kumar. Watch the showreel, browse films and photography, and get in touch about a production.">
   <title>Dhruv Kumar — Cinematographer | Films by Dhruv</title>
   <link rel="icon" href="assets/dk%20logo/logo%20red.png">
@@ -26,55 +26,25 @@
   </div>
 </header>
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="gate">
-      <img class="gate-image" id="gate-image" src="assets/cutting-room/close-up-wide.webp"
-        srcset="assets/cutting-room/close-up-mid.webp 820w, assets/cutting-room/close-up-wide.webp 1600w" sizes="100vw"
-        width="1600" height="900" fetchpriority="high" alt="A face in profile, one eye catching the light.">
-      <div class="gate-shade" aria-hidden="true"></div>
-      <div class="gate-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="wrap gate-layout">
-        <div class="gate-top">
-          <p class="eyebrow inverse"><span class="line"></span> Dhruv Kumar <span class="slash">/</span> Cinematographer</p>
-          <p class="timecode"><span>TC</span> <output id="timecode">00:00:50:12</output></p>
-        </div>
-        <div class="hero-copy">
-          <h1 id="hero-title"><span>Films <em>by</em></span><span>Dhruv<span class="period">.</span></span></h1>
-          <p>Direction, cinematography &amp; editing.</p>
-          <nav class="hero-collections" aria-label="Main collections">
-            <a href="#short-films">Short films</a><a href="#music-videos">Music videos</a><a href="#photography">Photography</a>
-          </nav>
-          <a class="play-link" href="assets/cutting-room/showreel.mp4" id="play-reel">
-            <span class="play-icon" aria-hidden="true"></span>
-            <span id="play-label">Play showreel</span>
-            <span class="runtime" aria-label="Duration 1 minute 20 seconds">01:20</span>
-          </a>
-        </div>
-        <span class="gate-signature">Noida, India</span>
+  <section class="reel-stage" aria-labelledby="hero-title">
+    <canvas class="film-ribbon" aria-hidden="true"></canvas>
+    <div class="wrap projection-layout">
+    <div class="reel-heading">
+      <div><p class="eyebrow inverse">Dhruv Kumar · Cinematographer · Noida, India</p>
+        <h1 id="hero-title"><span>Films <em>by</em></span> <span>Dhruv.</span></h1>
+        <p>Direction, cinematography &amp; editing.</p>
       </div>
+      <nav class="reel-nav" aria-label="Main collections">
+        <a href="#short-films">Short films</a><a href="#music-videos">Music videos</a><a href="#photography">Photography</a>
+      </nav>
     </div>
-    <div class="edit-strip">
-      <div class="wrap strip-inner">
-        <div class="strip-label"><h2>Reel selects</h2><p>Choose a frame</p></div>
-        <div class="frames" role="group" aria-label="Showreel frames">
-          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=50.5" data-shot="close-up" data-time="50.5" data-alt="A face in profile, one eye catching the light." aria-label="Close-up, 00:50.5">
-            <span class="frame-window"><img src="assets/cutting-room/close-up-thumb.webp" width="240" height="135" alt=""></span>
-            <span class="frame-note"><b>Close-up</b><span>00:50.5</span></span>
-          </a>
-          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=15" data-shot="underpass" data-time="15" data-alt="Four silhouettes meet beneath a lit concrete walkway." aria-label="Silhouettes, 00:15">
-            <span class="frame-window"><img src="assets/cutting-room/underpass-thumb.webp" width="240" height="135" alt=""></span>
-            <span class="frame-note"><b>Silhouettes</b><span>00:15</span></span>
-          </a>
-          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=31" data-shot="blue-room" data-time="31" data-alt="A man reading a sheet of paper against a turquoise wall." aria-label="Colour study, 00:31">
-            <span class="frame-window"><img src="assets/cutting-room/blue-room-thumb.webp" width="240" height="135" alt=""></span>
-            <span class="frame-note"><b>Colour study</b><span>00:31</span></span>
-          </a>
-          <a class="frame-pick" href="assets/cutting-room/showreel.mp4#t=43" data-shot="night-exterior" data-time="43" data-alt="Two figures stand between floodlights on a field at night." aria-label="Night exterior, 00:43">
-            <span class="frame-window"><img src="assets/cutting-room/night-exterior-thumb.webp" width="240" height="135" alt=""></span>
-            <span class="frame-note"><b>Night exterior</b><span>00:43</span></span>
-          </a>
-        </div>
-      </div>
+    <div class="reel-player">
+      <video controls autoplay muted playsinline preload="metadata" width="1280" height="720" aria-label="Dhruv Kumar’s complete showreel">
+        <source src="assets/cutting-room/showreel.mp4" type="video/mp4">
+        <a href="assets/cutting-room/showreel.mp4">Watch the showreel</a>
+      </video>
+      <a href="assets/high%20720p%20showreel.mp4">Open original showreel ↗</a>
+    </div>
     </div>
   </section>
 
@@ -86,69 +56,73 @@
           <a href="#feature-films">Feature film</a><a href="#ad-films">Commercials</a>
         </nav>
       </div>
-      <div class="collections">
-        <section id="short-films" class="collection film-programme" aria-labelledby="short-films-title">
-          <a class="collection-cover" href="#short-films-projects" aria-label="Browse short films">
-            <div class="cover-art">
-              <img loading="lazy" decoding="async" src="assets/cutting-room/collections/kashmakash.webp" width="900" height="506" alt="A lone figure stands below a spiral staircase in Kashmakash.">
-            </div>
-            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
-          </a>
-          <header class="collection-heading">
-            <p class="collection-count">04 films</p>
-            <h3 id="short-films-title">Short <em>films.</em></h3>
-            <p class="collection-note">Kashmakash, Gemini and Sutta.</p>
-          </header>
-          <ul id="short-films-projects" class="project-list">
-            <li><a class="project-link" href="https://www.behance.net/gallery/244383951" data-embed="https://www.behance.net/embed/project/244383951?ilo0=1"><span>Short film 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/254015263" data-embed="https://www.behance.net/embed/project/254015263?ilo0=1"><span>Short film 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/214509661" data-embed="https://www.behance.net/embed/project/214509661?ilo0=1"><span>Short film 03</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/214513605" data-embed="https://www.behance.net/embed/project/214513605?ilo0=1"><span>Short film 04</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-          </ul>
-        </section>
-        <section id="music-videos" class="collection music-programme" aria-labelledby="music-videos-title">
-          <a class="collection-cover" href="#music-videos-projects" aria-label="Browse music videos">
-            <div class="cover-art">
-              <img loading="lazy" decoding="async" src="assets/cutting-room/collections/akatsuki.webp" width="900" height="390" alt="The red AKATSUKI title over a black-and-white performance shot.">
-            </div>
-            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
-          </a>
-          <header class="collection-heading">
-            <p class="collection-count">02 videos</p>
-            <h3 id="music-videos-title">Music <em>videos.</em></h3>
-            <p class="collection-note">Featuring AKATSUKI.</p>
-          </header>
-          <ul id="music-videos-projects" class="project-list">
-            <li><a class="project-link" href="https://www.behance.net/gallery/214515371" data-embed="https://www.behance.net/embed/project/214515371?ilo0=1"><span>Music video 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/245327521" data-embed="https://www.behance.net/embed/project/245327521?ilo0=1"><span>Music video 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-          </ul>
-        </section>
-        <section id="photography" class="collection photo-programme" aria-labelledby="photography-title">
-          <a class="collection-cover" href="#photography-projects" aria-label="Browse photography">
-            <div class="cover-art">
-              <span class="print-pair">
-                <img src="assets/cutting-room/collections/landscape-left.webp" width="388" height="259" loading="lazy" decoding="async" alt="">
-                <img src="assets/cutting-room/collections/landscape-right.webp" width="380" height="259" loading="lazy" decoding="async" alt="">
-              </span>
-            </div>
-            <span class="cover-action">Browse <span aria-hidden="true">↗</span></span>
-          </a>
-          <header class="collection-heading">
-            <p class="collection-count">07 series</p>
-            <h3 id="photography-title"><em>Photography.</em></h3>
-            <p class="collection-note">Kolkata Diaries, Postcards from 70s and Dystopian Melancholy.</p>
-          </header>
-          <ul id="photography-projects" class="project-list">
-            <li><a class="project-link" href="https://www.behance.net/gallery/246696233" data-embed="https://www.behance.net/embed/project/246696233?ilo0=1"><span>Photo series 01</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/246690685" data-embed="https://www.behance.net/embed/project/246690685?ilo0=1"><span>Photo series 02</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/246685673" data-embed="https://www.behance.net/embed/project/246685673?ilo0=1"><span>Photo series 03</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/212360867" data-embed="https://www.behance.net/embed/project/212360867?ilo0=1"><span>Photo series 04</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/214532035" data-embed="https://www.behance.net/embed/project/214532035?ilo0=1"><span>Photo series 05</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/244449703" data-embed="https://www.behance.net/embed/project/244449703?ilo0=1"><span>Photo series 06</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-            <li><a class="project-link" href="https://www.behance.net/gallery/214544331" data-embed="https://www.behance.net/embed/project/214544331?ilo0=1"><span>Photo series 07</span><span class="project-arrow" aria-hidden="true">↗</span></a></li>
-          </ul>
-        </section>
-      </div>
+      <section id="short-films" class="tile-section" aria-labelledby="short-films-title">
+        <h3 id="short-films-title">Short films</h3>
+        <div class="project-grid">
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/244383951?ilo0=1" title="Kashmakash | A Short Film" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/244383951">Kashmakash | A Short Film <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/254015263?ilo0=1" title="The Hunt" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/254015263">The Hunt <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/214509661?ilo0=1" title="Gemini | A Short Film on Brotherhood" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/214509661">Gemini | A Short Film on Brotherhood <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/214513605?ilo0=1" title="Sutta | Sometimes it&#x27;s hard to get lit" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/214513605">Sutta | Sometimes it&#x27;s hard to get lit <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="music-videos" class="tile-section" aria-labelledby="music-videos-title">
+        <h3 id="music-videos-title">Music videos</h3>
+        <div class="project-grid">
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/214515371?ilo0=1" title="AKATSUKI | Not an Official Music Video" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/214515371">AKATSUKI | Not an Official Music Video <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/245327521?ilo0=1" title="Little Do You Know | Acoustic Cover Music Video" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/245327521">Little Do You Know | Acoustic Cover Music Video <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="photography" class="tile-section" aria-labelledby="photography-title">
+        <h3 id="photography-title">Photography</h3>
+        <div class="project-grid">
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/246696233?ilo0=1" title="Kolkata Diaries" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/246696233">Kolkata Diaries <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/246690685?ilo0=1" title="Postcards from 70s" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/246690685">Postcards from 70s <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/246685673?ilo0=1" title="Dystopian Melancholy" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/246685673">Dystopian Melancholy <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/212360867?ilo0=1" title="That Ladakh Roadtrip" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/212360867">That Ladakh Roadtrip <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/214532035?ilo0=1" title="Andhra Pradesh | 24 hrs&#x27;&#x27;" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/214532035">Andhra Pradesh | 24 hrs&#x27;&#x27; <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/244449703?ilo0=1" title="God of Small Things" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/244449703">God of Small Things <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+          <figure class="project-tile">
+            <iframe loading="lazy" src="https://www.behance.net/embed/project/214544331?ilo0=1" title="Kashmir | Paradise on Earth" scrolling="no" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            <figcaption><a href="https://www.behance.net/gallery/214544331">Kashmir | Paradise on Earth <span aria-hidden="true">↗</span></a></figcaption>
+          </figure>
+        </div>
+      </section>
       <a class="portfolio-source" href="https://www.behance.net/SnookyDru">View full Behance portfolio <span aria-hidden="true">↗</span></a>
       <article class="feature" id="feature-films" aria-labelledby="feature-title">
         <a class="poster-bed" href="assets/JIFF%20poster.png" aria-label="Open the full-size Jolly is for Folly poster">
@@ -267,18 +241,6 @@
   </section>
 </main>
 
-<dialog class="screening" id="screening" aria-labelledby="screen-title">
-  <div class="screen-head"><h2 id="screen-title">Showreel</h2><form method="dialog"><button autofocus>Close</button></form></div>
-  <div class="screen-body"><video controls playsinline preload="none" aria-label="Dhruv Kumar’s showreel"></video></div>
-  <div class="screen-foot">
-    <a class="screen-source" href="assets/high%20720p%20showreel.mp4">Open original video</a>
-    <div class="screen-sequence" role="group" aria-label="Browse this collection" hidden>
-      <button type="button" class="project-prev" aria-label="Previous project">←</button>
-      <output class="project-position" aria-live="polite"></output>
-      <button type="button" class="project-next" aria-label="Next project">→</button>
-    </div>
-  </div>
-</dialog>
 <script src="js/film_script.js" defer></script>
 <footer class="footer">
   <div class="wrap footer-inner">

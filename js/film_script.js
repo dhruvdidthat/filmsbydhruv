@@ -1,156 +1,3 @@
-// The links in the markup open their media directly when JavaScript is unavailable.
-const framePicks = Array.from(document.querySelectorAll('.frame-pick'));
-const gateImage = document.querySelector('#gate-image');
-const reelLink = document.querySelector('#play-reel');
-const reelFile = reelLink.getAttribute('href');
-const playLabel = document.querySelector('#play-label');
-const timecode = document.querySelector('#timecode');
-let startTime = 0;
-
-function ordinaryClick(event) {
-  return event.button === 0 && !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
-}
-
-function showFrame(pick) {
-  const shot = pick.dataset.shot;
-  const seconds = Number(pick.dataset.time);
-  const wholeSeconds = Math.floor(seconds);
-  const timestamp = '00:' + String(wholeSeconds).padStart(2, '0');
-  const frameNumber = String(Math.round((seconds - wholeSeconds) * 24)).padStart(2, '0');
-  const base = 'assets/cutting-room/' + shot;
-  gateImage.srcset = base + '-mid.webp 820w, ' + base + '-wide.webp 1600w';
-  gateImage.src = base + '-wide.webp';
-  gateImage.alt = pick.dataset.alt;
-  timecode.textContent = '00:' + timestamp + ':' + frameNumber;
-  startTime = seconds;
-  reelLink.href = reelFile + '#t=' + seconds;
-  playLabel.textContent = 'Play from ' + timestamp;
-  for (const frame of framePicks) {
-    frame.setAttribute('aria-pressed', String(frame === pick));
-  }
-}
-
-for (const [index, pick] of framePicks.entries()) {
-  pick.setAttribute('role', 'button');
-  pick.setAttribute('aria-pressed', String(index === 0));
-  pick.addEventListener('click', event => {
-    if (!ordinaryClick(event)) return;
-    event.preventDefault();
-    showFrame(pick);
-  });
-  pick.addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey) return;
-    const last = framePicks.length - 1;
-    const destinations = { ArrowRight: (index + 1) % framePicks.length, ArrowLeft: (index + last) % framePicks.length, Home: 0, End: last };
-    if (event.key === ' ') {
-      event.preventDefault();
-      showFrame(pick);
-    } else if (Object.hasOwn(destinations, event.key)) {
-      event.preventDefault();
-      const next = framePicks[destinations[event.key]];
-      next.focus();
-      showFrame(next);
-    }
-  });
-}
-
-const dialog = document.querySelector('#screening');
-if (typeof dialog.showModal === 'function') {
-  const body = dialog.querySelector('.screen-body');
-  const player = body.querySelector('video');
-  const sourceLink = dialog.querySelector('.screen-source');
-  const originalVideo = sourceLink.href;
-  const title = dialog.querySelector('#screen-title');
-  const sequence = dialog.querySelector('.screen-sequence');
-  const position = sequence.querySelector('.project-position');
-  const previous = sequence.querySelector('.project-prev');
-  const next = sequence.querySelector('.project-next');
-  let projects = [];
-  let currentIndex = 0;
-  let opener = null;
-
-  function openFrom(link, heading, url, label) {
-    opener = link;
-    title.textContent = heading;
-    sourceLink.href = url;
-    sourceLink.textContent = label;
-    if (!dialog.open) dialog.showModal();
-  }
-
-  reelLink.setAttribute('aria-haspopup', 'dialog');
-  reelLink.addEventListener('click', event => {
-    if (!ordinaryClick(event)) return;
-    event.preventDefault();
-    body.replaceChildren(player);
-    openFrom(reelLink, 'Dhruv Kumar · Showreel', originalVideo, 'Open original video');
-    player.src = startTime ? reelFile + '#t=' + startTime : reelFile;
-    player.play().catch(() => {
-      // Native controls let the visitor start playback if the browser requires another tap.
-    });
-  });
-
-  function displayProject() {
-    const project = projects[currentIndex];
-    const heading = project.querySelector('span').textContent.trim();
-    const frame = document.createElement('iframe');
-    frame.title = heading + ' on Behance';
-    frame.allowFullscreen = true;
-    frame.referrerPolicy = 'strict-origin-when-cross-origin';
-    frame.src = project.dataset.embed;
-    body.replaceChildren(frame);
-    sequence.hidden = false;
-    position.textContent = (currentIndex + 1) + ' / ' + projects.length;
-    openFrom(opener, heading, project.href, 'Open this project on Behance');
-  }
-
-  for (const collection of document.querySelectorAll('.collection')) {
-    const entries = Array.from(collection.querySelectorAll('.project-link'));
-    for (const link of [collection.querySelector('.collection-cover'), ...entries]) {
-      link.setAttribute('aria-haspopup', 'dialog');
-      link.addEventListener('click', event => {
-        if (!ordinaryClick(event)) return;
-        event.preventDefault();
-        opener = link;
-        projects = entries;
-        currentIndex = Math.max(0, entries.indexOf(link));
-        displayProject();
-      });
-    }
-  }
-
-  function moveProject(step) {
-    currentIndex = (currentIndex + step + projects.length) % projects.length;
-    displayProject();
-  }
-  previous.addEventListener('click', () => moveProject(-1));
-  next.addEventListener('click', () => moveProject(1));
-  dialog.addEventListener('keydown', event => {
-    if (!projects.length || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
-      event.preventDefault();
-      moveProject(event.key === 'ArrowRight' ? 1 : -1);
-    }
-  });
-  dialog.addEventListener('close', () => {
-    sequence.hidden = true;
-    projects = [];
-    if (player.hasAttribute('src')) {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-    }
-    body.replaceChildren();
-    opener?.focus({ preventScroll: true });
-  });
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
-      dialog.close();
-    }
-  });
-}
-
 // Let the poster behave like a loose print under a mouse. Touch needs no extra gesture.
 const poster = document.querySelector('.poster-bed');
 if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
@@ -161,4 +8,88 @@ if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
     poster.style.setProperty('--ry', (x * 6).toFixed(2) + 'deg');
     poster.style.setProperty('--rx', (-y * 6).toFixed(2) + 'deg');
   }, { passive: true });
+}
+
+// Project a twisting strip of 35 mm film behind the reel, leaving the player unobstructed.
+const canvas = document.querySelector('.film-ribbon');
+const context = canvas.getContext('2d');
+const motion = matchMedia('(prefers-reduced-motion: no-preference)');
+if (context) {
+  const stage = canvas.parentElement;
+  let visible = true;
+  let frame = 0;
+  let aim = 0;
+  let tilt = 0;
+  let introStart = performance.now();
+
+  function draw(now) {
+    frame = 0;
+    if (!visible || document.hidden) return;
+    const bounds = stage.getBoundingClientRect();
+    const width = bounds.width;
+    const height = bounds.height;
+    const scale = Math.min(devicePixelRatio || 1, 1.5);
+    const w = Math.round(width * scale), h = Math.round(height * scale);
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const intro = motion.matches ? Math.min(1, (now - introStart) / 2800) : 1;
+    tilt = motion.matches ? tilt + (aim - tilt) * .12 : 0;
+    const phase = .6 * intro + tilt * .3 + (motion.matches ? bounds.top / Math.max(height,1) * .55 : 0);
+    function point(u, v) {
+      const turn = u * 7.4 + phase;
+      const depth = Math.sin(turn);
+      return [width * u + v * 24 * depth, height * (.73 + .17 * Math.sin(u * 6 + phase))
+        + v * Math.min(65,height * .1) * Math.cos(turn)];
+    }
+    function panel(start, end, low, high, fill) {
+      const corners = [point(start, low), point(end, low), point(end, high), point(start, high)];
+      context.beginPath();
+      corners.forEach(([x,y], i) => i ? context.lineTo(x,y) : context.moveTo(x,y));
+      context.closePath();
+      context.fillStyle = fill;
+      context.fill();
+    }
+    const count = Math.max(12, Math.round(width / 48));
+    for (let i = -2; i < count + 2; i++) {
+      const u = i / count;
+      const colour = Math.cos(u * 7.4 + phase) > 0 ? 'rgba(246,151,137,.27)' : 'rgba(152,219,203,.28)';
+      panel(u, u + 1/count, -1, 1, colour);
+      panel(u+.06/count, u+.94/count, -.68, .68, 'rgba(26,13,38,.56)');
+      for (const side of [-.91,.77]) {
+        for (let j=0; j<3; j++) panel(u+(j+.12)/(3*count), u+(j+.58)/(3*count), side, side+.13, 'rgba(25,16,35,.82)');
+      }
+    }
+    if (motion.matches && (intro < 1 || Math.abs(aim - tilt) > .003)) schedule();
+  }
+  function schedule() {
+    if (!frame && visible && !document.hidden) frame = requestAnimationFrame(draw);
+  }
+  stage.addEventListener('pointermove', e => {
+    if (!motion.matches || e.pointerType !== 'mouse') return;
+    aim = 2 * e.clientX / stage.clientWidth - 1;
+    schedule();
+  }, { passive: true });
+  stage.addEventListener('pointerleave', () => { aim = 0; schedule(); });
+  window.addEventListener('scroll', () => { if (motion.matches) schedule(); }, { passive: true });
+  window.addEventListener('resize', schedule);
+  motion.addEventListener('change', schedule);
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; schedule(); }).observe(stage);
+  }
+  schedule();
+}
+if ('IntersectionObserver' in window) {
+  const titles = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('in-view');
+      titles.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.tile-section').forEach(section => titles.observe(section));
 }
